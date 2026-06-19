@@ -1,0 +1,212 @@
+:root {
+  --bg: #0b0f14;
+  --card: #111824;
+  --text: #e8eef7;
+  --muted: #9fb0c6;
+  --line: rgba(255, 255, 255, 0.08);
+
+  --gold: #d8b35a;
+  --gold2: #b9912f;
+
+  --primary: #3b82f6;
+  --danger: #ef4444;
+  --whats: #22c55e;
+
+  --radius: 16px;
+}
+
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+
+body {
+  margin: 0;
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial;
+  background: radial-gradient(1200px 600px at 20% 0%, rgba(216,179,90,0.18), transparent 55%),
+              radial-gradient(900px 500px at 80% 20%, rgba(59,130,246,0.16), transparent 55%),
+              var(--bg);
+  color: var(--text);
+}
+
+.container {
+  width: min(980px, 92vw);
+  margin: 40px auto;
+  display: grid;
+  gap: 18px;
+}
+
+.header .brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.logo {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  background: linear-gradient(135deg, rgba(216,179,90,0.25), rgba(59,130,246,0.15));
+  border: 1px solid var(--line);
+}
+
+.brandText h1 {
+  font-size: 20px;
+  margin: 0;
+}
+.brandText p {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.card {
+  background: rgba(17, 24, 36, 0.78);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 18px;
+  backdrop-filter: blur(8px);
+}
+
+.card h2 { margin: 0 0 8px; font-size: 18px; }
+.card h3 { margin: 18px 0 10px; font-size: 16px; }
+
+.muted { color: var(--muted); }
+.hint { color: var(--muted); font-size: 12px; margin-top: 2px; }
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+@media (max-width: 760px) {
+  .grid { grid-template-columns: 1fr; }
+}
+
+.field span {
+  display: block;
+  font-size: 13px;
+  margin-bottom: 6px;
+  color: var(--muted);
+}
+
+input {
+  width: 100%;
+  padding: 12px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: rgba(0,0,0,0.25);
+  color: var(--text);
+  outline: none;
+}
+
+input:focus {
+  border-color: rgba(216,179,90,0.55);
+  box-shadow: 0 0 0 3px rgba(216,179,90,0.15);
+}
+
+.actions {
+  margin-top: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.btn {
+  border: 1px solid var(--line);
+  background: rgba(255,255,255,0.04);
+  color: var(--text);
+  padding: 11px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.btn:hover { filter: brightness(1.06); }
+.btn:active { transform: translateY(1px); }
+
+.btnGold {
+  border-color: rgba(216,179,90,0.38);
+  background: linear-gradient(135deg, rgba(216,179,90,0.25), rgba(185,145,47,0.10));
+}
+
+.btnPrimary {
+  border-color: rgba(59,130,246,0.45);
+  background: linear-gradient(135deg, rgba(59,130,246,0.25), rgba(59,130,246,0.10));
+}
+
+.btnGhost {
+  background: transparent;
+}
+
+.btnWhats {
+  border-color: rgba(34,197,94,0.45);
+  background: linear-gradient(135deg, rgba(34,197,94,0.25), rgba(34,197,94,0.10));
+}
+
+.error {
+  margin: 10px 0 0;
+  color: var(--danger);
+  font-weight: 600;
+}
+
+.results {
+  margin-top: 14px;
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+}
+
+.table {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  overflow: hidden;
+  margin-top: 10px;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 1.3fr 0.85fr 0.85fr;
+  gap: 10px;
+  padding: 12px 12px;
+  border-top: 1px solid var(--line);
+  align-items: center;
+}
+
+.row.head {
+  background: rgba(255,255,255,0.03);
+  border-top: none;
+  color: var(--muted);
+  font-weight: 800;
+  text-transform: uppercase;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+}
+
+.summary {
+  margin-top: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.pill {
+  border: 1px solid var(--line);
+  background: rgba(255,255,255,0.03);
+  padding: 10px 12px;
+  border-radius: 999px;
+  font-weight: 800;
+}
+
+.pillGold {
+  border-color: rgba(216,179,90,0.35);
+  background: rgba(216,179,90,0.12);
+}
+
+.footer {
+  padding: 6px 2px;
+  font-size: 12px;
+}

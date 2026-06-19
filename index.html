@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Simulador de Impostos (3 Regimes)</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <script src="./apps.js" defer></script>
+  </head>
+
+  <body>
+    <main class="container">
+      <header class="header">
+        <div class="brand">
+          <div class="logo">S</div>
+          <div class="brandText">
+            <h1>Simulador de Impostos</h1>
+            <p>Compare 3 regimes e veja sua economia potencial</p>
+          </div>
+        </div>
+      </header>
+
+      <!-- Etapa 1: Dados para liberar -->
+      <section class="card" id="cardLead">
+        <h2>1) Libere o simulador</h2>
+        <p class="muted">
+          Preencha seus dados para acessar a simulação. (Sem recarregar a página.)
+        </p>
+
+        <form id="formLead" autocomplete="on">
+          <div class="grid">
+            <label class="field">
+              <span>Nome</span>
+              <input id="nome" name="nome" type="text" placeholder="Seu nome" required />
+            </label>
+
+            <label class="field">
+              <span>WhatsApp (com DDD)</span>
+              <input
+                id="whatsapp"
+                name="whatsapp"
+                type="tel"
+                inputmode="tel"
+                placeholder="Ex.: 67999999999"
+                required
+              />
+            </label>
+
+            <label class="field">
+              <span>Especialidade</span>
+              <input
+                id="especialidade"
+                name="especialidade"
+                type="text"
+                placeholder="Ex.: Clínica médica, ortopedia..."
+                required
+              />
+            </label>
+
+            <label class="field">
+              <span>CNPJ</span>
+              <input
+                id="cnpj"
+                name="cnpj"
+                type="text"
+                inputmode="numeric"
+                placeholder="Somente números (opcional)"
+              />
+            </label>
+          </div>
+
+          <div class="actions">
+            <button id="btnLiberar" type="submit" class="btn btnGold">
+              Liberar simulador →
+            </button>
+            <small class="muted">
+              Ao liberar, você poderá inserir o faturamento e ver os impostos.
+            </small>
+          </div>
+
+          <p class="error" id="leadError" hidden></p>
+        </form>
+      </section>
+
+      <!-- Etapa 2: Simulador -->
+      <section class="card" id="cardSimulador" hidden>
+        <h2>2) Simulação</h2>
+        <p class="muted">
+          Informe seu faturamento e veja a comparação de impostos.
+        </p>
+
+        <form id="formSimulador">
+          <div class="grid">
+            <label class="field">
+              <span>Faturamento mensal (R$)</span>
+              <input
+                id="faturamento"
+                name="faturamento"
+                type="text"
+                inputmode="decimal"
+                placeholder="Ex.: 50.000,00"
+                required
+              />
+            </label>
+          </div>
+
+          <div class="actions">
+            <button type="submit" class="btn btnPrimary">Calcular</button>
+            <button type="button" id="btnEditarDados" class="btn btnGhost">
+              Editar dados
+            </button>
+          </div>
+
+          <p class="error" id="simError" hidden></p>
+        </form>
+
+        <!-- Resultados -->
+        <div id="resultados" class="results" hidden>
+          <h3>Resultado</h3>
+
+          <div class="table">
+            <div class="row head">
+              <div>Regime</div>
+              <div>Mensal</div>
+              <div>Anual</div>
+            </div>
+
+            <div class="row">
+              <div>
+                <strong>Simples Nacional</strong>
+                <div class="hint">Alíquota fixa (configurável)</div>
+              </div>
+              <div id="snMensal">—</div>
+              <div id="snAnual">—</div>
+            </div>
+
+            <div class="row">
+              <div>
+                <strong>Lucro Presumido</strong>
+                <div class="hint">Sem equiparação</div>
+              </div>
+              <div id="lpMensal">—</div>
+              <div id="lpAnual">—</div>
+            </div>
+
+            <div class="row">
+              <div>
+                <strong>Lucro Presumido</strong>
+                <div class="hint">Com equiparação hospitalar</div>
+              </div>
+              <div id="lpeMensal">—</div>
+              <div id="lpeAnual">—</div>
+            </div>
+          </div>
+
+          <div class="summary">
+            <div class="pill" id="pillMelhor">Melhor opção: —</div>
+            <div class="pill pillGold" id="pillEconomia">Economia potencial: —</div>
+          </div>
+
+          <div class="cta">
+            <button id="btnWhatsapp" class="btn btnWhats">
+              Falar no WhatsApp com esta simulação
+            </button>
+            <small class="muted">
+              A mensagem já vai com seus dados e os valores calculados.
+            </small>
+          </div>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <p class="muted">
+          *Simulação estimativa. Ajuste as alíquotas conforme sua estratégia e realidade fiscal.
+        </p>
+      </footer>
+    </main>
+  </body>
+</html>
